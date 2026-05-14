@@ -1,0 +1,121 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Color Prediction Game</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">  <div class="bg-white shadow-2xl rounded-3xl p-6 w-full max-w-md">
+    <h1 class="text-3xl font-bold text-center mb-2">Color Prediction Game</h1>
+    <p class="text-center text-gray-500 mb-6">Demo Game</p><div class="bg-black text-white rounded-2xl p-4 text-center mb-6">
+  <p>Wallet Balance</p>
+  <h2 id="balance" class="text-4xl font-bold">₹1000</h2>
+</div>
+
+<div class="text-center mb-6">
+  <p class="font-semibold">Next Result In</p>
+  <div id="timer" class="text-5xl font-bold mt-2">15</div>
+</div>
+
+<div class="mb-6">
+  <p class="font-semibold mb-3">Select Color</p>
+  <div class="grid grid-colshttps://cdn.tailwindcss.com-3 gap-3">
+    <button onclick="selectColor('Red')" class="bg-red-500 text-white p-4 rounded-2xl font-bold">Red</button>
+    <button onclick="selectColor('Green')" class="bg-green-500 text-white p-4 rounded-2xl font-bold">Green</button>
+    <button onclick="selectColor('Violet')" class="bg-purple-500 text-white p-4 rounded-2xl font-bold">Violet</button>
+  </div>
+</div>
+
+<div class="mb-6">
+  <p class="font-semibold mb-2">Bet Amount</p>
+  <input id="betAmount" type="number" value="50" class="w-full border rounded-xl p-3 text-lg" />
+</div>
+
+<div class="bg-gray-100 rounded-2xl p-4 text-center mb-6">
+  <p class="font-semibold">Selected Color</p>
+  <p id="selectedColor" class="text-2xl font-bold mt-2">Red</p>
+</div>
+
+<div class="text-center mb-6">
+  <p class="font-semibold">Last Result</p>
+  <div id="resultCircle" class="w-24 h-24 rounded-full bg-gray-300 mx-auto mt-3"></div>
+  <p id="resultText" class="text-xl font-bold mt-3">Waiting...</p>
+</div>
+
+<div id="message" class="bg-blue-50 text-blue-700 rounded-2xl p-4 text-center font-semibold mb-6">
+  Place your bet!
+</div>
+
+<div>
+  <p class="font-semibold mb-3">History</p>
+  <div id="history" class="flex gap-2 flex-wrap"></div>
+</div>
+
+  </div>  <script>
+    let balance = 1000;
+    let selectedColor = 'Red';
+    let timer = 15;
+
+    const colors = ['Red', 'Green', 'Violet'];
+
+    function selectColor(color) {
+      selectedColor = color;
+      document.getElementById('selectedColor').innerText = color;
+    }
+
+    function updateTimer() {
+      document.getElementById('timer').innerText = timer;
+
+      if (timer === 0) {
+        runGame();
+        timer = 15;
+      } else {
+        timer--;
+      }
+    }
+
+    function runGame() {
+      const result = colors[Math.floor(Math.random() * colors.length)];
+      const betAmount = Number(document.getElementById('betAmount').value);
+
+      const resultCircle = document.getElementById('resultCircle');
+      resultCircle.className = 'w-24 h-24 rounded-full mx-auto mt-3';
+
+      if (result === 'Red') {
+        resultCircle.classList.add('bg-red-500');
+      } else if (result === 'Green') {
+        resultCircle.classList.add('bg-green-500');
+      } else {
+        resultCircle.classList.add('bg-purple-500');
+      }
+
+      document.getElementById('resultText').innerText = result;
+
+      if (selectedColor === result) {
+        balance += betAmount * 2;
+        document.getElementById('message').innerText = 'You Won ₹' + (betAmount * 2);
+      } else {
+        balance -= betAmount;
+        document.getElementById('message').innerText = 'You Lost ₹' + betAmount;
+      }
+
+      document.getElementById('balance').innerText = '₹' + balance;
+
+      const history = document.getElementById('history');
+      const dot = document.createElement('div');
+      dot.className = 'w-10 h-10 rounded-full';
+
+      if (result === 'Red') {
+        dot.classList.add('bg-red-500');
+      } else if (result === 'Green') {
+        dot.classList.add('bg-green-500');
+      } else {
+        dot.classList.add('bg-purple-500');
+      }
+
+      history.prepend(dot);
+    }
+
+    setInterval(updateTimer, 1000);
+  </script></body>
+</html>
